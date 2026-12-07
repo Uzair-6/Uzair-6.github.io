@@ -71,13 +71,18 @@ $$(".filter-button").forEach(button => {
     button.classList.add("active");
     const filter = button.dataset.filter;
     $$(".project-card").forEach(card => {
-      card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+      card.classList.toggle("hidden", filter !== "all" && !card.dataset.category.split(" ").includes(filter));
     });
   });
 });
 
 // Project modal
 const projectData = {
+  masjid: {title: "Masjid Usman \u2013 Secure Digital Signage & Management System", eyebrow: "INFRASTRUCTURE / SECURITY CASE STUDY", body: `<p>Built for a real organisation, the system manages prayer scheduling, real-time countdowns and dynamic content through a central dashboard.</p><h3>What I did</h3><ul><li>Deployed two independently managed Windows displays with automated kiosk startup.</li><li>Implemented HTTPS/TLS, role-based access control, secure device pairing, session management and audit logging.</li><li>Implemented encrypted automated backups, offline caching and application recovery.</li><li>Conducted functional, security and regression testing before production deployment.</li></ul><h3>What it demonstrates</h3><p>Secure system design, infrastructure ownership, operational resilience and full-stack development.</p>`},
+  cps: {title: "Conflict Resolution in Cyber-Physical Systems", eyebrow: "FINAL YEAR PROJECT CASE STUDY", body: `<p>A research-led framework for identifying, classifying and resolving conflicting subsystem requirements.</p><h3>What I did</h3><ul><li>Developed interacting subsystems and shared actuators in Node-RED.</li><li>Implemented a safety-first supervisory controller.</li><li>Evaluated conflict resolution using simulated operational scenarios.</li></ul><h3>What it demonstrates</h3><p>Systems design, modelling, research and safety-focused engineering.</p>`},
+  rakusens: {title: "Real-Time Monitoring Dashboard for Rakusens", eyebrow: "INDUSTRY PROJECT CASE STUDY", body: `<p>An industry project focused on making industrial sensor data accessible and useful.</p><h3>What I did</h3><ul><li>Led a team of seven.</li><li>Integrated APIs for retrieving SQL database records and built interactive Plotly.js dashboards.</li><li>Implemented authentication and contributed to live updates and traffic-light anomaly flagging.</li></ul><h3>What it demonstrates</h3><p>Team leadership, data integration and responsive dashboard development.</p>`},
+  scanner: {title: "Network Port Scanner", eyebrow: "CYBERSECURITY CASE STUDY", body: `<p>A Python-based network scanning tool for exploring network exposure.</p><h3>What I did</h3><ul><li>Implemented socket programming and automated port scanning.</li><li>Identified open ports to support network reconnaissance and security assessments.</li></ul><h3>What it demonstrates</h3><p>Python, networking fundamentals and security assessment concepts.</p>`},
+
   retinopathy: {
     title: "Diabetic Retinopathy Detection",
     eyebrow: "MACHINE LEARNING CASE STUDY",
